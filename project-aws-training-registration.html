@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AWS 教育訓練報名網站作品介紹，以 S3、API Gateway、Lambda、SNS 與 S3 Replication 建立低成本 Serverless 報名流程。">
+  <title>AWS 教育訓練報名網站 | JY Li</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/projects.css">
+  <link rel="stylesheet" href="css/project-detail.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar" aria-label="主要導覽">
+      <a class="brand" href="index.html" aria-label="JY Li 首頁">JY Li</a>
+
+      <button class="menu-toggle" type="button" aria-label="開啟導覽選單" aria-controls="primary-menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-menu" id="primary-menu">
+        <li><a class="nav-link" href="index.html">首頁</a></li>
+        <li><a class="nav-link active" href="projects.html" aria-current="page">作品集</a></li>
+        <li><a class="nav-link" href="learning-journey.html">學習歷程</a></li>
+        <li><a class="nav-link" href="research.html">研究方向</a></li>
+        <li><a class="nav-link" href="resume.html">履歷</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="project-detail-main">
+    <a class="back-link" href="projects.html">← 返回作品集總覽</a>
+
+    <article class="project-section project-detail-section" aria-labelledby="aws-training-title">
+      <header class="project-header project-detail-header">
+        <div>
+          <p class="project-index">Serverless Cloud Project</p>
+          <h1 id="aws-training-title">04｜AWS 教育訓練報名網站</h1>
+        </div>
+        <span class="project-badge">課程：雲端架構設計</span>
+      </header>
+
+      <p class="project-positioning">以 AWS Serverless 服務建置低成本、可擴充且具備通知與自動備份能力的線上教育訓練報名流程。</p>
+
+      <section class="project-block" aria-labelledby="intro-title">
+        <h2 id="intro-title">個案背景與專案目標</h2>
+        <div class="text-stack">
+          <p>地方政府委託教育訓練中心辦理資訊科技課程。為提升招生效率並降低人工報名負擔，本專案規劃一套可供民眾查詢課程與線上報名的網站。</p>
+          <p>考量訓練中心初期資金與資訊人力有限，系統不採購地端伺服器，而是使用 AWS 託管與 Serverless 服務，降低硬體、機房、維運、備份及資安管理的前期成本。</p>
+        </div>
+        <div class="goal-grid">
+          <div class="info-card">以雲端服務取代地端硬體，降低建置與維護成本。</div>
+          <div class="info-card">讓報名網站可全天候對外開放，並能自動處理報名資料。</div>
+          <div class="info-card">保留未來導入 HTTPS、會員、資料庫與監控服務的擴充彈性。</div>
+        </div>
+      </section>
+
+      <section class="project-block" aria-labelledby="architecture-title">
+        <h2 id="architecture-title">系統架構與資料流程</h2>
+        <div class="architecture-gallery" aria-label="AWS 系統架構與資料流程圖">
+          <figure class="media-card architecture-card architecture-card-official">
+            <img src="assets/images/projects/aws-training-registration/aws-system-architecture.png" alt="使用 AWS 官方服務圖示呈現的教育訓練報名網站系統架構，包含 S3、API Gateway、Lambda、SNS 與 S3 Replication" loading="lazy">
+            <figcaption>系統架構圖（官方圖示版本）</figcaption>
+          </figure>
+
+          <figure class="media-card architecture-card architecture-card-hand-drawn">
+            <img src="assets/images/projects/aws-training-registration/aws-data-flow-hand-drawn.png" alt="手繪風格的教育訓練報名網站資料流向圖，呈現使用者報名、資料儲存、備份與管理者通知流程" loading="lazy">
+            <figcaption>手繪風格流程圖</figcaption>
+          </figure>
+        </div>
+
+        <p class="block-intro architecture-description">使用者從 S3 靜態網站送出表單後，API Gateway 將請求交給 Lambda；Lambda 產生 CSV、寫入 S3 並透過 SNS 通知管理者，報名資料則由 S3 Replication 自動備份。</p>
+      </section>
+
+      <section class="project-block" aria-labelledby="services-title">
+        <h2 id="services-title">AWS 服務與職責</h2>
+        <div class="feature-grid">
+          <div class="info-card">
+            <h3>Amazon S3</h3>
+            <p>部署前端靜態網站、儲存 CSV 報名資料，並作為自動備份的來源與目的 Bucket。</p>
+          </div>
+          <div class="info-card">
+            <h3>Amazon API Gateway</h3>
+            <p>提供前端呼叫的 <code>/register</code> HTTP API，並設定 Route、Stage 與 CORS。</p>
+          </div>
+          <div class="info-card">
+            <h3>AWS Lambda</h3>
+            <p>接收與驗證報名資料、產生 CSV、寫入 S3，並觸發後續通知流程。</p>
+          </div>
+          <div class="info-card">
+            <h3>Amazon SNS</h3>
+            <p>報名成功後寄送 Email 通知，讓課程管理者即時掌握新的報名紀錄。</p>
+          </div>
+          <div class="info-card">
+            <h3>S3 Replication</h3>
+            <p>將來源 Bucket 的報名資料自動複製到備份 Bucket，提高資料保護能力。</p>
+          </div>
+          <div class="info-card">
+            <h3>Serverless 架構</h3>
+            <p>不需長時間維護伺服器，可依實際使用量計費，適合初期流量不高的服務。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="project-block" aria-labelledby="cost-title">
+        <h2 id="cost-title">成本估算與架構優點</h2>
+        <div class="text-stack">
+          <p>依課堂個案的低流量情境試算，每月約 50,000 次網站瀏覽、5,000 筆表單送出，搭配 128 MB、每次約執行一秒的 Lambda。</p>
+          <p class="cost-highlight"><strong>約 USD 2.64／月</strong><span>約 USD 31.68／年</span></p>
+          <p>此數字為指定區域與流量假設下的課堂估算，實際費用仍會依 AWS 區域、資料傳輸量、請求次數與各項服務價格而變動。</p>
+        </div>
+
+        <div class="estimate-gallery" aria-label="AWS 定價計算器估算明細">
+          <figure class="media-card estimate-card estimate-card-summary">
+            <img src="assets/images/projects/aws-training-registration/aws-estimate-summary.png" alt="AWS 定價計算器預估摘要，每月費用 2.64 美元，十二個月費用 31.68 美元" loading="lazy">
+            <figcaption>預估摘要</figcaption>
+          </figure>
+
+          <figure class="media-card estimate-card">
+            <img src="assets/images/projects/aws-training-registration/aws-estimate-api-gateway.png" alt="Amazon API Gateway 每月費用估算與設定摘要" loading="lazy">
+            <figcaption>Amazon API Gateway</figcaption>
+          </figure>
+
+          <figure class="media-card estimate-card">
+            <img src="assets/images/projects/aws-training-registration/aws-estimate-s3.png" alt="Amazon Simple Storage Service S3 每月費用估算與設定摘要" loading="lazy">
+            <figcaption>Amazon Simple Storage Service（S3）</figcaption>
+          </figure>
+
+          <figure class="media-card estimate-card">
+            <img src="assets/images/projects/aws-training-registration/aws-estimate-lambda.png" alt="AWS Lambda 每月費用估算與設定摘要" loading="lazy">
+            <figcaption>AWS Lambda</figcaption>
+          </figure>
+
+          <figure class="media-card estimate-card">
+            <img src="assets/images/projects/aws-training-registration/aws-estimate-sns.png" alt="Amazon Simple Notification Service SNS 每月費用估算與設定摘要" loading="lazy">
+            <figcaption>Amazon Simple Notification Service（SNS）</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="project-block" aria-labelledby="showcase-title">
+        <h2 id="showcase-title">作品展示</h2>
+        <div class="showcase-item">
+          <div class="block-heading">
+            <h3>教育訓練報名網站操作展示</h3>
+            <p>展示使用者瀏覽課程、填寫報名資料、送出表單，以及後端完成資料儲存與通知的完整操作流程。</p>
+          </div>
+          <div class="video-frame">
+            <iframe src="https://www.youtube-nocookie.com/embed/aAzInJVk55I" title="AWS 教育訓練報名網站作品展示" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+        </div>
+      </section>
+
+      <section class="project-block" aria-labelledby="videos-title">
+        <h2 id="videos-title">實作影片</h2>
+        <p class="block-intro">以下六段影片依建置順序整理完整實作流程。</p>
+
+        <div class="video-showcase-grid">
+          <div class="showcase-item">
+            <div class="block-heading">
+              <p class="video-step">Step 1-1</p>
+              <h3>建置 S3 Web Bucket 與上傳網站</h3>
+              <p>建立靜態網站使用的 S3 Bucket，設定網站託管並上傳前端檔案。</p>
+            </div>
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/aAzInJVk55I" title="建置 S3 Web Bucket 與上傳網站" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div class="showcase-item">
+            <div class="block-heading">
+              <p class="video-step">Step 1-2</p>
+              <h3>建置 S3 Data Bucket</h3>
+              <p>建立報名資料專用的 Bucket，作為 Lambda 寫入 CSV 檔案的儲存位置。</p>
+            </div>
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/aAzInJVk55I" title="建置 S3 Data Bucket" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div class="showcase-item">
+            <div class="block-heading">
+              <p class="video-step">Step 2</p>
+              <h3>建立 Lambda Function</h3>
+              <p>建立處理報名資料的 Lambda，設定 IAM Role，並測試 CSV 是否成功寫入 S3。</p>
+            </div>
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/aAzInJVk55I" title="建立 Lambda Function" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div class="showcase-item">
+            <div class="block-heading">
+              <p class="video-step">Step 3</p>
+              <h3>建立 API Gateway</h3>
+              <p>建立 HTTP API、Lambda Integration、Route 與 Stage，設定 CORS 並串接前端。</p>
+            </div>
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/aAzInJVk55I" title="建立 API Gateway" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div class="showcase-item">
+            <div class="block-heading">
+              <p class="video-step">Step 4</p>
+              <h3>建立 SNS 通知</h3>
+              <p>建立 Topic 與 Email Subscription，完成訂閱確認並讓 Lambda 發送報名通知。</p>
+            </div>
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/aAzInJVk55I" title="建立 SNS 通知" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div class="showcase-item">
+            <div class="block-heading">
+              <p class="video-step">Step 5</p>
+              <h3>建立 S3 自動備份</h3>
+              <p>建立備份 Bucket、開啟 Versioning，並設定 Replication Rule 驗證自動備份。</p>
+            </div>
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/aAzInJVk55I" title="建立 S3 自動備份" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="project-block" aria-labelledby="future-title">
+        <h2 id="future-title">未來改善方向</h2>
+        <div class="lesson-grid">
+          <div class="info-card">
+            <h3>存取與安全</h3>
+            <p>加入 CloudFront 與 HTTPS，並使用 Cognito 提供登入及身分驗證。</p>
+          </div>
+          <div class="info-card">
+            <h3>資料管理</h3>
+            <p>以 DynamoDB 或 RDS 取代 CSV，支援查詢、統計與更完整的資料驗證。</p>
+          </div>
+          <div class="info-card">
+            <h3>使用者通知</h3>
+            <p>加入 Amazon SES，寄送報名成功確認信給報名者本人。</p>
+          </div>
+          <div class="info-card">
+            <h3>監控與異地備援</h3>
+            <p>加入 CloudWatch Alarm，並將備份升級為跨區域 S3 Replication。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="project-block project-closing detail-closing" aria-labelledby="summary-title">
+        <h2 id="summary-title">專案成果</h2>
+        <p>本專案完成從靜態網站、API、資料處理、檔案儲存、Email 通知到自動備份的完整 Serverless 報名流程，並以模組化方式保留後續擴充空間。</p>
+        <div class="tech-tags" aria-label="作品四技術標籤">
+          <span>Amazon S3</span>
+          <span>API Gateway</span>
+          <span>AWS Lambda</span>
+          <span>Amazon SNS</span>
+          <span>S3 Replication</span>
+          <span>Serverless</span>
+          <span>HTML / CSS / JavaScript</span>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>JY Li Portfolio · Systems, Cloud, Data</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
